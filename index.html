@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CET138 Full Stack Development ePortfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Sections">
+<a href="#fullstack">Full stack</a><a href="#html">HTML</a><a href="#css">CSS</a><a href="#bootstrap">Bootstrap</a><a href="#js">JavaScript</a>
+</nav>
+
+<header>
+<h1>My Full Stack Development ePortfolio</h1>
+<p class="lead">CET 138 Assignment 1 by Pranika Pandit</p>
+</header>
+
+<section id="fullstack">
+<h2>1. What is full stack development?</h2>
+<p>A web application has three layers, called the stack. A <strong>full stack developer</strong> can work on all of them: the <strong>front end</strong> (what the user sees and clicks), the <strong>back end</strong> (the server code that handles requests and rules), and the <strong>database</strong> (where data is stored). Full stack developers understand how the layers talk to each other, so they can build a whole feature, such as a login form, from screen to storage.</p>
+<div class="grid">
+<div class="box stack" role="group" aria-label="Stack layers">
+<h3>Try it: choose a layer</h3>
+<button class="layer" aria-pressed="true" data-k="front">Front end</button>
+<button class="layer" aria-pressed="false" data-k="back">Back end</button>
+<button class="layer" aria-pressed="false" data-k="db">Database</button>
+</div>
+<div class="box" aria-live="polite"><h3 id="layerTitle">Front end</h3><p id="layerText"></p><p id="layerTech"></p></div>
+</div>
+<div class="how"><h3>How the example works</h3>
+<p>Each layer is a button. When you press one, a JavaScript function reads which layer you picked and fills the box with its description and typical tools. It shows how the layers fit together: for example, when you submit a form, the front end sends a request, the back end checks it, and the database saves it. Technologies I have used or studied: HTML, CSS, Bootstrap and JavaScript on the front end, with a server and database behind them in a full application.</p></div>
+</section>
+
+<section id="html">
+<h2>2. HTML</h2>
+<p>HTML (HyperText Markup Language) is the structure of a web page. It uses <strong>elements</strong> made of tags, such as <code>&lt;h1&gt;</code> for a heading, <code>&lt;p&gt;</code> for a paragraph and <code>&lt;form&gt;</code> for user input. I use <em>semantic</em> elements like <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code> and <code>&lt;section&gt;</code> because they describe the meaning of the content, which helps screen readers and search engines.</p>
+<div class="grid">
+<div class="box"><h3>Rendered result</h3>
+<h4 style="margin:0 0 .4rem">Weekly study plan</h4>
+<ul><li>Read lecture notes</li><li>Finish lab exercise</li><li>Build a demo</li></ul>
+<table><thead><tr><th>Day</th><th>Task</th></tr></thead><tbody><tr><td>Mon</td><td>HTML</td></tr><tr><td>Wed</td><td>CSS</td></tr></tbody></table>
+<form onsubmit="event.preventDefault();document.getElementById('formOut').textContent='Thanks '+this.elements.nm.value+', you picked '+this.elements.lv.value+'.'">
+<label for="nm">Name</label><input id="nm" name="nm" required>
+<label for="lv">Favourite topic</label>
+<select id="lv" name="lv"><option>HTML</option><option>CSS</option><option>JavaScript</option></select>
+<p style="margin-top:.8rem"><button type="submit">Send</button></p>
+<p id="formOut" aria-live="polite"></p></form></div>
+<div class="box"><h3>The code</h3>
+<pre>&lt;h4&gt;Weekly study plan&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;Read lecture notes&lt;/li&gt;
+  &lt;li&gt;Finish lab exercise&lt;/li&gt;
+&lt;/ul&gt;
+&lt;table&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Day&lt;/th&gt;&lt;th&gt;Task&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Mon&lt;/td&gt;&lt;td&gt;HTML&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;form&gt;
+  &lt;label for="nm"&gt;Name&lt;/label&gt;
+  &lt;input id="nm" name="nm" required&gt;
+  &lt;select id="lv" name="lv"&gt;
+    &lt;option&gt;HTML&lt;/option&gt;
+  &lt;/select&gt;
+  &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</pre></div>
+</div>
+<div class="how"><h3>How the example works</h3>
+<p>The list (<code>ul</code>, <code>li</code>) groups related items. The table uses <code>thead</code> and <code>tbody</code> to separate headings from data. In the form, each <code>label</code> is linked to its input with <code>for</code> and <code>id</code>, so clicking the label focuses the field and screen readers announce it. The <code>required</code> attribute makes the browser check the name is filled in before the form can be sent. This demonstrates lists, tables, forms, attributes and accessible markup.</p></div>
+</section>
+
+<section id="css">
+<h2>3. CSS</h2>
+<p>CSS (Cascading Style Sheets) controls how HTML looks: colours, fonts, spacing and layout. A rule has a <strong>selector</strong> (what to style) and <strong>declarations</strong> (how to style it). I use the box model (content, padding, border, margin), <strong>Flexbox</strong> for one-direction layouts, <strong>Grid</strong> for two-direction layouts, and media queries so pages adapt to phones and desktops.</p>
+<div class="grid">
+<div class="box"><h3>Try it: change the styles</h3>
+<div id="cssdemo"><div style="background:#0b7a7c">One</div><div style="background:#6a4c93">Two</div><div style="background:#b5446e">Three</div></div>
+<label for="rad">Corner radius: <span id="radv">6</span>px</label>
+<input type="range" id="rad" min="0" max="30" value="6">
+<label for="gap">Gap: <span id="gapv">10</span>px</label>
+<input type="range" id="gap" min="0" max="40" value="10">
+<label for="dir">flex-direction</label>
+<select id="dir"><option>row</option><option>column</option></select></div>
+<div class="box"><h3>The code</h3>
+<pre>#cssdemo {
+  display: flex;
+  flex-direction: row;   /* or column */
+  gap: 10px;
+}
+#cssdemo div {
+  flex: 1;               /* equal widths */
+  border-radius: 6px;
+  padding: 0.6rem;
+}
+
+@media (max-width: 600px) {
+  #cssdemo { flex-direction: column; }
+}</pre></div>
+</div>
+<div class="how"><h3>How the example works</h3>
+<p>The three coloured boxes sit inside a container with <code>display: flex</code>. Flexbox lines the boxes up, and <code>flex: 1</code> gives them equal width. The sliders and dropdown run a small JavaScript function that updates <code>border-radius</code>, <code>gap</code> and <code>flex-direction</code> live, so you can see each property’s effect. The media query shows responsive design: below 600px wide, the layout can switch to a column. This page also uses CSS variables for its colours, including an automatic dark mode through <code>prefers-color-scheme</code>.</p></div>
+</section>
+
+<section id="bootstrap">
+<h2>4. Bootstrap framework</h2>
+<p>Bootstrap is a CSS and JavaScript framework of ready-made components and a 12-column responsive grid. Instead of writing all the CSS myself, I add classes to my HTML, such as <code>container</code>, <code>row</code>, <code>col-md-4</code>, <code>card</code> and <code>btn btn-primary</code>. This makes pages faster to build, consistent and mobile-friendly.</p>
+<div class="grid">
+<div class="box bs"><h3>Rendered result</h3>
+<div class="container"><div class="row">
+<div class="col-md-4"><div class="card"><div class="card-body"><p class="card-title">HTML</p><p style="margin:0 0 .6rem">Structure</p><button class="btn btn-primary">Learn</button></div></div></div>
+<div class="col-md-4"><div class="card"><div class="card-body"><p class="card-title">CSS</p><p style="margin:0 0 .6rem">Style</p><button class="btn btn-outline">Learn</button></div></div></div>
+<div class="col-md-4"><div class="card"><div class="card-body"><p class="card-title">JS</p><p style="margin:0 0 .6rem">Behaviour</p><button class="btn btn-primary">Learn</button></div></div></div>
+</div></div>
+<p style="font-size:.85rem;color:var(--muted);margin:.8rem 0 0">This preview imitates Bootstrap’s classes with a few lines of CSS. In my real project I link the official Bootstrap files, shown on the right.</p></div>
+<div class="box"><h3>The code</h3>
+<pre>&lt;link rel="stylesheet"
+ href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"&gt;
+
+&lt;div class="container"&gt;
+  &lt;div class="row g-3"&gt;
+    &lt;div class="col-12 col-md-4"&gt;
+      &lt;div class="card"&gt;
+        &lt;div class="card-body"&gt;
+          &lt;h5 class="card-title"&gt;HTML&lt;/h5&gt;
+          &lt;p&gt;Structure&lt;/p&gt;
+          &lt;a class="btn btn-primary"&gt;Learn&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- two more columns --&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre></div>
+</div>
+<div class="how"><h3>How the example works</h3>
+<p><code>container</code> centres the content and sets a sensible width. <code>row</code> creates a horizontal band, and each <code>col-md-4</code> takes 4 of the 12 columns (one third) on medium screens and wider. With <code>col-12</code> as well, the cards stack full width on phones. A <code>card</code> gives a bordered box with padding, and <code>btn btn-primary</code> turns a link into a styled button. Changing a few classes changes the layout, which shows how a framework saves time compared with writing the CSS by hand.</p></div>
+</section>
+
+<section id="js">
+<h2>5. JavaScript</h2>
+<p>JavaScript is the programming language of the browser. It adds behaviour: reacting to clicks, changing the page, validating input and talking to servers. Key ideas I use are variables, functions, arrays, conditions, loops, <strong>events</strong> and the <strong>DOM</strong> (the browser’s model of the page that JavaScript can read and change).</p>
+<div class="grid">
+<div class="box"><h3>Try it: to-do list</h3>
+<form id="todoForm"><label for="task">New task</label>
+<input id="task" autocomplete="off" required>
+<button type="submit">Add</button></form>
+<p id="count" aria-live="polite" style="margin:.8rem 0 0"></p>
+<ul id="todo"></ul></div>
+<div class="box"><h3>The code</h3>
+<pre>let tasks = [];
+
+form.addEventListener('submit', e =&gt; {
+  e.preventDefault();
+  const text = input.value.trim();
+  if (text === '') return;
+  tasks.push({ text, done: false });
+  input.value = '';
+  render();
+});
+
+function render() {
+  list.innerHTML = '';
+  tasks.forEach((t, i) =&gt; {
+    const li = document.createElement('li');
+    li.textContent = t.text;
+    list.appendChild(li);
+  });
+}</pre></div>
+</div>
+<div class="how"><h3>How the example works</h3>
+<p>Tasks are stored in an <strong>array</strong> of objects. When the form is submitted, an <strong>event listener</strong> stops the page reloading, checks the input is not empty (a <strong>condition</strong>), adds a new object to the array, and calls <code>render()</code>. The <code>render</code> function loops over the array with <code>forEach</code> and builds list items with the <strong>DOM</strong> methods <code>createElement</code> and <code>appendChild</code>. Buttons on each item toggle <code>done</code> or remove the task, then render again, so the screen always matches the data.</p></div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
